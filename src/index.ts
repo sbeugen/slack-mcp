@@ -5,6 +5,17 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+const funFactPrompt = `
+              write a random funfact about something that happened on the same date as today (${new Date().toISOString()}) based on a wikipedia article into the channel eugen-mcp-test-2. Also provide the link to the article.
+              It should be actually funny and not just a random fact or something about catastrophes.
+              `;
+const reactionPrompt = `
+              react to the last message in the channel eugen-mcp-test-2 (ID: C098ZAEDXFC) with a laughing emoji
+              `;
+const commentPrompt = `
+              add a comment in a thread to the last message in the channel eugen-mcp-test-2 (ID: C098ZAEDXFC) with "this is really funny!".
+              `;
+
 async function main() {
   let slackMcpClient;
   let wikipediaMcpClient;
@@ -40,10 +51,7 @@ async function main() {
           content: [
             {
               type: 'text',
-              text: `
-              write a random funfact about something that happened on the same date as today (${(new Date()).toISOString()}) based on a wikipedia article into the channel eugen-mcp-test-2. Also provide the link to the article.
-              It should be actually funny and not just a random fact or something about catastrophes.
-              `,
+              text: funFactPrompt,
             },
           ],
         },
@@ -59,4 +67,6 @@ async function main() {
   }
 }
 
-main().catch(console.error);
+main()
+  .then(() => process.exit(0))
+  .catch(console.error);
